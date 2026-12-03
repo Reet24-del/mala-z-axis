@@ -1,0 +1,101 @@
+# Z-Axis Awards entry draft — *Mala*
+
+Track: **XR**
+
+Submit on the official form at [meshy.ai/z-axis-awards](https://www.meshy.ai/z-axis-awards). You will need a free Meshy account. **Do not copy a sentence below that claims Meshy made an asset unless you actually generated that asset.** Anything marked `[FILL IN]` is something only you can truthfully complete.
+
+Official rules require: a title, the track, a cover image, your name, a demo video (YouTube / Vimeo / Bilibili) or images, a description of the work, how it is used or experienced, your creative workflow, where AI and 3D were used, and a declaration of AI and creative tools. A public link to the live experience is optional but strongly recommended.
+
+## Title
+
+Mala
+
+Alternative if you want it more personal: `[FILL IN, for example: Mala — The Wedding Thread]`
+
+## Track
+
+XR
+
+This is an explorable, playable browser experience with optional WebXR. It is a complete game, not a single model. The main mode is an endless arcade loop; there is also a daily challenge and a short story mode. After a gentle opening, stall hazards, a Blessing you pick every third mala, and a Nazar (evil-eye) meter add risk and reward without real money or gambling. If you later prefer the Gaming track, you may only enter the work in **one** track — pick before you submit.
+
+## Cover image
+
+`[FILL IN: a still of the stall and a finished mala, shot from the live site or a screenshot. No placeholder-flag if you can hide it by finishing the GLBs, or crop it out.]`
+
+## Entrant
+
+`[FILL IN: your name as you want it published]`
+
+Solo / team: solo, unless `[FILL IN]`.
+
+## Demo video
+
+`[FILL IN: public YouTube, Vimeo, or Bilibili link, 2–4 minutes, narrated in your own voice. Show the playable loop, then a short making-of of the Meshy assets if you made them. Do not read this draft word for word.]`
+
+Also record a Build in Public video separately; see `docs/BUILD_IN_PUBLIC.md`.
+
+## Link to experience
+
+`[FILL IN: your public https:// Vercel URL]`
+
+## Description of the work
+
+*Mala* is a browser and optional WebXR game set at a neighbourhood flower stall. You string festival garlands, one flower at a time. The only verb is **string**: choose the next marigold, jasmine, rose, or mango leaf and place it on the thread. The main mode is endless — orders keep coming, each one longer and faster, until you run out of lives. A patience bar stands in for the customer. Golden blooms are bonuses; wilted blooms must be snipped off the thread. Every fifth mala is a festival rush, with doubled scores.
+
+The 3D stall, flowers, baskets, and thread are the core of the experience, not decoration around a 2D game. A typical run is about one to two minutes, with a short tutorial, a rising difficulty curve, a game-over screen, and instant replay. There is also a daily-seeded “Today’s stall” (the same sequence for a given date) and an optional short story mode, Wedding Morning, with seven fixed orders and a win state. Best scores are saved on the device, per mode.
+
+`[FILL IN: one or two sentences in your own words about why this stall, this festival morning, or this neighbourhood feels like yours.]`
+
+## How it is used or experienced
+
+Open the public link on a desktop or phone browser. Click **Open the stall** for Endless, or choose Today’s stall or Wedding Morning. Tap or click the glowing basket to string the next flower. On game over, tap **One more try** or press Space / Enter to restart instantly. No account is required. Keyboard is optional.
+
+If the browser supports an `immersive-vr` WebXR session, an **Enter VR** button is shown. On a headset you can play the same loop in immersive VR. **This project was tested in desktop and phone browsers. It has not been tested on a physical headset.** `[FILL IN: change this sentence if you later test on a Quest or similar.]`
+
+## Creative workflow
+
+1. The game idea and rules were designed as a complete XR-track work: one verb, a culturally grounded stall, an endless arcade loop plus a daily challenge and a short story mode, stall barriers, Blessings, a Nazar meter, game over, instant replay, and a score chase.
+2. The playable build is a Vite + TypeScript + React Three Fiber / drei scene, with `@react-three/xr` for an optional `immersive-vr` session. Sound is generated in the browser with the Web Audio API (no copyrighted music or sample packs).
+3. `[FILL IN: your process for concept images and Meshy Image-to-3D, only if you did this. Name the model (meshy-7.1), remesh, and export to GLB. If you also cleaned pivots in Blender, say so.]`
+4. `[FILL IN: what you directed by hand — pattern design, timing, writing, lighting, the decision to string in order, anything you rejected.]`
+5. Assets are loaded from `public/models/` when present, and otherwise from procedural stand-ins, so the game is playable before every model is replaced.
+
+## Where AI and 3D were used
+
+**3D is the core:** the player is always looking at and placing 3D flowers on a 3D thread in a 3D stall.
+
+**AI for key 3D assets — only write what is true:**
+
+- `[FILL IN: list each Meshy GLB you actually generated, e.g. “The hero marigold was made in Meshy with Image-to-3D (meshy-7.1), remeshed to about 4,000 triangles, and exported as marigold.glb.”]`
+- `[FILL IN: if a model is still a procedural stand-in, say so honestly, or wait to submit until the hero assets are in.]`
+- Code-assistance tools, if you used them, helped with implementation. That is not the same thing as AI creating a key 3D asset. The official rules ask for AI on a model, texture, rig, or animation. Be precise.
+
+Do not claim a minimum percentage of AI. Handmade work plus AI is allowed and encouraged.
+
+## Tools declaration
+
+List every tool that actually touched the work. Proof (screenshots of the Meshy history, Blender, the repo) can be uploaded as supporting material.
+
+- **Game and web:** Vite, TypeScript, React, Three.js, React Three Fiber, @react-three/drei, @react-three/xr
+- **Audio:** Web Audio API, original procedural sounds (no licensed tracks)
+- **Hosting:** `[FILL IN: Vercel, or whatever you use]`
+- **3D / AI:** `[FILL IN: Meshy (meshy-7.1 Image-to-3D, remesh) for … ; Blender for … ; none yet, if you are still on placeholders]`
+- **Other:** `[FILL IN: Cursor or other assistants, CapCut, PixVerse, Manus — only if you used them]`
+
+Free versions count. Paid use gives no judging advantage.
+
+## Names, licence, and safety
+
+- Original idea and writing: `[FILL IN: you]`
+- No unlicensed franchises, brands, or logos.
+- Mainstream-safe: no sexual, hateful, or graphic violent content.
+- You keep ownership of the work. By submitting, you grant Meshy and partners the licence in the official rules to show and promote the entry.
+
+## Checklist before you press submit
+
+- [ ] India is available on the entry form
+- [ ] Live link works on a phone over https
+- [ ] Demo video is public and narrated by you
+- [ ] Tools declaration matches reality
+- [ ] Placeholder flag is gone, or you have honestly disclosed remaining stand-ins
+- [ ] Build in Public links, if any, are pasted into the entry’s Build in Public step

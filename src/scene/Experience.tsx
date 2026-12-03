@@ -11,6 +11,9 @@ import { FlowerVisual } from './flowers'
 import { BasketSet, PotSet, ReelSet, ScissorsSet, StallSet } from './setDressing'
 
 const BASKET_ORDER: FlowerId[] = ['marigold', 'jasmine', 'rose', 'leaf']
+// Meshy stall is fitted to 2.2 m height; its counter lands here. Game baskets sit on it.
+const STALL_COUNTER_Y = 0.76
+const BASKET_Z = 0.48
 
 function slotPose(index: number, total: number): [number, number, number] {
   const width = Math.min(2.15, 0.15 * Math.max(total, 4) + 0.2)
@@ -189,7 +192,7 @@ function TimingRing({
     }
   })
   return (
-    <mesh ref={ref} position={[0, 0.43, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh ref={ref} position={[0, STALL_COUNTER_Y - 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <ringGeometry args={[0.2, 0.27, 36]} />
       <meshBasicMaterial color={color} transparent opacity={0.9} depthWrite={false} />
     </mesh>
@@ -227,7 +230,7 @@ function Basket({
     const g = group.current
     if (!g) return
     const target = highlighted ? 0.08 : 0
-    g.position.y += (0.46 + target - g.position.y) * Math.min(1, dt * 10)
+    g.position.y += (STALL_COUNTER_Y + target - g.position.y) * Math.min(1, dt * 10)
     if (!reduced) g.rotation.y += dt * (highlighted ? 0.7 : 0.12)
     const punch = (g.userData.punch as number | undefined) ?? 1
     if (punch < 1 || (g.userData.punchT as number | undefined)) {
@@ -245,10 +248,10 @@ function Basket({
   const glow = golden ? GOLDEN_COLOR : FLOWER_COLORS[id]
 
   return (
-    <group position={[x, 0, 0.38]}>
+    <group position={[x, 0, BASKET_Z]}>
       <group
         ref={group}
-        position={[0, 0.46, 0]}
+        position={[0, STALL_COUNTER_Y, 0]}
         onPointerOver={(e) => {
           e.stopPropagation()
           setHovered(true)
@@ -267,21 +270,21 @@ function Basket({
         }}
       >
         <BasketSet catalog={catalog} accent={FLOWER_COLORS[id]} />
-        <group position={[0, 0.16, 0]}>
+        <group position={[0, 0.09, 0]}>
           <FlowerVisual id={id} catalog={catalog} scale={1.15} special={golden && highlighted ? 'golden' : 'none'} />
         </group>
         <mesh position={[0, 0.1, 0]} visible={false}>
           <cylinderGeometry args={[0.28, 0.28, 0.5, 12]} />
         </mesh>
       </group>
-      {highlighted ? <pointLight position={[0, 0.7, 0.12]} intensity={golden ? 1.6 : 1.25} color={glow} distance={1.3} /> : null}
+      {highlighted ? <pointLight position={[0, STALL_COUNTER_Y + 0.24, 0.12]} intensity={golden ? 1.6 : 1.25} color={glow} distance={1.3} /> : null}
       {(highlighted || hovered) && (
         <>
-          <mesh position={[0, 0.58, 0.06]}>
+          <mesh position={[0, STALL_COUNTER_Y + 0.12, 0.06]}>
             <sphereGeometry args={[0.2, 12, 8]} />
             <meshBasicMaterial color={glow} transparent opacity={highlighted ? 0.28 : 0.16} depthWrite={false} />
           </mesh>
-          <mesh position={[0, 0.43, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh position={[0, STALL_COUNTER_Y - 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[0.17, 0.29, 28]} />
             <meshBasicMaterial color={glow} transparent opacity={highlighted ? 0.55 : 0.35} depthWrite={false} />
           </mesh>
@@ -298,11 +301,11 @@ function Basket({
       ) : null}
       {decoy && !highlighted ? (
         <>
-          <mesh position={[0, 0.43, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh position={[0, STALL_COUNTER_Y - 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[0.17, 0.26, 28]} />
             <meshBasicMaterial color={FLOWER_COLORS[id]} transparent opacity={0.62} depthWrite={false} />
           </mesh>
-          <mesh position={[0, 0.58, 0.06]}>
+          <mesh position={[0, STALL_COUNTER_Y + 0.12, 0.06]}>
             <sphereGeometry args={[0.16, 12, 8]} />
             <meshBasicMaterial color={FLOWER_COLORS[id]} transparent opacity={0.14} depthWrite={false} />
           </mesh>

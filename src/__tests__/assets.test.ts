@@ -25,4 +25,12 @@ describe('shipped Meshy assets', () => {
     expect(effectiveTint(tint, 'golden')?.color).toBe('#ffd24a')
     expect(effectiveTint(tint, 'wilted')?.color).toBe('#6a4a28')
   })
+
+  it('colours the stall teak with a rust awning, and the basket tan, in-game', () => {
+    const stall = ASSET_SPECS.find((spec) => spec.id === 'stall')?.tint
+    const basket = ASSET_SPECS.find((spec) => spec.id === 'basket')?.tint
+    expect(stall?.color).toBe('#6b3d22')
+    expect(stall?.awningColor).toBe('#b63b2e')
+    expect(basket?.color).toBe('#c9a06a')
+  })
 })

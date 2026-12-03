@@ -52,7 +52,7 @@ The patience bar is the customer. It is not just decoration; it is the lose cond
 
 Say only what is true.
 
-- **AI / Meshy:** The hero marigold was generated in my Meshy account with Meshy 6 Lite Image-to-3D (free plan, untextured) from a Meshy text-to-image concept. The raw file was huge (~1.9M triangles); it was decimated to about 4,000 triangles and coloured in the game (the download had no texture). The other pack models are still procedural stand-ins. `[FILL IN: add any later Meshy assets, and attach a screenshot of the Meshy page if you have one.]`
+- **AI / Meshy:** The hero marigold, the stall, and the basket were generated in my Meshy account with Meshy 6 Lite Image-to-3D (free plan, untextured) from Meshy text-to-image concepts. The raw files were too heavy for a phone; they were decimated (about 4,000 / 8,000 / 3,000 triangles) and coloured in the game (the downloads had no texture). Jasmine, rose, leaf, scissors, the reel, and the pot are still procedural stand-ins. `[FILL IN: attach screenshots of the Meshy pages if you have them.]`
 - **Not enough, on its own:** “ChatGPT wrote some Three.js.” The rules want AI on a key **3D asset** (model, texture, rig, or animation).
 - **Human decisions:** the stall as a living neighbourhood workshop, stringing in order, the first-run tutorial, the endless difficulty curve (easy first malas, a wall around mala 6 for casual play), special blooms, decoys, shuffling baskets, the daily seed, the scoring, the writing, the lighting, which generations you threw away.
 

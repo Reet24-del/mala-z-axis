@@ -1,11 +1,11 @@
 Drop Meshy-exported GLB files here, using the exact names in docs/MESHY_PROMPT_PACK.md:
 
   marigold.glb        (hero — present: Meshy 6 Lite Image-to-3D, untextured, then decimated and coloured in-game)
+  stall.glb           (present: same route; teak + rust awning in-game; extra buckets and crate kept)
+  basket.glb          (present: same route; plain bowl, tan in-game)
   jasmine.glb
   rose.glb
   leaf.glb
-  basket.glb
-  stall.glb
   scissors.glb
   thread-reel.glb
   pot.glb

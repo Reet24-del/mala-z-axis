@@ -6,7 +6,7 @@ You run a neighbourhood flower stall. The one verb is **string**: tap the glowin
 
 A typical endless run lasts about **one to two minutes** if you play carefully; a careless run can end inside the first minute. Skilled play can go much longer. The first launch opens a short, skippable **3-step tutorial** (replay it any time with **?**). The first three malas stay easy and obstacle-free. After that, stall hazards appear one type at a time (bees, a wind gust, a tangled knot, an impatient customer). Every third finished mala offers a **Blessing** — pick one charm for the rest of the run. Misses fill a **Nazar** (evil-eye) meter; at full it darkens the stall for one mala, then resets. There is no real-money or gambling layer. A wrong tap costs a life. There is a game-over screen with a hint on what to do better, and instant replay (tap, Space, or Enter). Best scores are saved in `localStorage` per mode.
 
-This repository is ready to play **now**. The hero **marigold** is a Meshy-generated model (Meshy 6 Lite, Image-to-3D from a Meshy text-to-image concept, untextured, exported on the free plan). It was then decimated to about 4,000 triangles, pivoted, and given its orange-gold colour **in the game** — the colour is not a Meshy texture. The other stall objects and flowers are still **procedural stand-ins**. The Stand-ins flag lists only the files that are still missing. When you export more GLBs from your own Meshy account, drop them into `public/models/` (see `docs/MESHY_PROMPT_PACK.md`) and the game will load them automatically.
+This repository is ready to play **now**. Three Meshy-generated models are in `public/models/`: the hero **marigold**, the **stall**, and the **basket**. All three were made in Reet’s Meshy account with **Meshy 6 Lite Image-to-3D** (free plan, untextured) from Meshy text-to-image concepts, then decimated and given their colour **in the game** — the colour is not a Meshy texture. The stall mesh also includes two extra buckets and a crate from the generation; those were kept. The basket is a plain bowl, coloured tan in-game. Jasmine, rose, leaf, scissors, thread-reel, and pot are still **procedural stand-ins**. The Stand-ins flag lists only the files that are still missing. When you export more GLBs from your own Meshy account, drop them into `public/models/` (see `docs/MESHY_PROMPT_PACK.md`) and the game will load them automatically.
 
 Nothing in this project was signed up, deployed, posted, or submitted for you.
 
@@ -67,7 +67,7 @@ The live build still uses **procedural stand-in meshes**. It does **not** claim 
 
 This is a **Vite** app: `npm run build` writes a static `dist/` folder. Other hosting options and headset notes are in `docs/HOSTING.md`.
 
-A rules audit against the live Official Rules (fetched 2 December 2026) is in `docs/RULES_AUDIT.md`. The game now includes one Meshy-generated key 3D asset (`public/models/marigold.glb`, Meshy 6 Lite Image-to-3D, untextured, then decimated and coloured in-game). The other eight models in the pack are still procedural stand-ins, so the Stand-ins flag remains until those files are added.
+A rules audit against the live Official Rules (fetched 2 December 2026) is in `docs/RULES_AUDIT.md`. The game now includes three Meshy-generated 3D assets (`marigold.glb`, `stall.glb`, `basket.glb`: Meshy 6 Lite Image-to-3D, untextured, then decimated and coloured in-game). The other six models in the pack are still procedural stand-ins, so the Stand-ins flag remains until those files are added.
 
 ## Project layout
 

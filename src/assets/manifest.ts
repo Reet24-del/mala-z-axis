@@ -12,6 +12,9 @@ export interface AssetTint {
   /** Optional calyx / stem colour for flowers, used below stemBelow in model space. */
   stemColor?: string
   stemBelow?: number
+  /** Optional awning / upper-region colour, used at or above awningAbove in model space. */
+  awningColor?: string
+  awningAbove?: number
 }
 
 export interface AssetSpec {
@@ -90,7 +93,9 @@ export const ASSET_SPECS: AssetSpec[] = [
     title: 'Woven cane basket',
     usedAs: 'Four baskets on the counter, one per flower type',
     targetTriangles: 3000,
-    targetHeightMeters: 0.22,
+    // The Meshy mesh is a wide shallow bowl (width ~2.5× height). 0.22 m tall
+    // would be ~0.55 m wide and overlap on a 360-wide phone (0.28 m spacing).
+    targetHeightMeters: 0.1,
     pivot: 'Origin at the centre of the base, sitting on +Y up',
     tint: { color: '#c9a06a', roughness: 0.72, metalness: 0.02 },
   },
@@ -103,7 +108,13 @@ export const ASSET_SPECS: AssetSpec[] = [
     targetTriangles: 8000,
     targetHeightMeters: 2.2,
     pivot: 'Origin at ground centre, counter along +X, facing +Z',
-    tint: { color: '#6b3d22', roughness: 0.78, metalness: 0.04 },
+    tint: {
+      color: '#6b3d22',
+      roughness: 0.78,
+      metalness: 0.04,
+      awningColor: '#b63b2e',
+      awningAbove: 1.25,
+    },
   },
   {
     id: 'scissors',

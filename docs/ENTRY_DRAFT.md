@@ -56,7 +56,7 @@ If the browser supports an `immersive-vr` WebXR session, an **Enter VR** button 
 
 1. The game idea and rules were designed as a complete XR-track work: one verb, a culturally grounded stall, an endless arcade loop plus a daily challenge and a short story mode, stall barriers, Blessings, a Nazar meter, game over, instant replay, and a score chase.
 2. The playable build is a Vite + TypeScript + React Three Fiber / drei scene, with `@react-three/xr` for an optional `immersive-vr` session. Sound is generated in the browser with the Web Audio API (no copyrighted music or sample packs).
-3. The hero marigold was generated in Reet’s own Meshy account on the **free plan**, with **Meshy 6 Lite Image-to-3D** from a Meshy **text-to-image** concept image. The download is the **untextured** (grey) Meshy 6 Lite GLB — the free plan does not allow textured or Meshy 6/7/7.1 downloads. The raw export was about 34.5 MB and ~1.9 million triangles, far too heavy for a phone. It was then decimated with glTF-Transform to about 4,000 triangles, pivoted so the origin sits at the calyx (bloom +Y, stem −Y), and given its orange-gold colour (green calyx) **in the game**, not as a Meshy texture. `[FILL IN: a screenshot of your Meshy asset page / prompt and settings, if you have one, to attach as supporting material.]`
+3. Three models were generated in Reet’s own Meshy account on the **free plan**, with **Meshy 6 Lite Image-to-3D** from Meshy **text-to-image** concept images. The downloads are the **untextured** (grey) Meshy 6 Lite GLBs — the free plan does not allow textured or Meshy 6/7/7.1 downloads. The raw marigold was about 34.5 MB and ~1.9 million triangles; the stall was about 4.5 MB / 252k faces; the basket about 1.7 MB / 94k faces. Each was then decimated with glTF-Transform (marigold ~4,000 triangles, stall ~8,000, basket ~3,000), pivoted, and coloured **in the game**, not as a Meshy texture: orange-gold marigold (green calyx), teak stall with a rust awning, tan basket. The stall mesh also includes two buckets and a crate that were not in the prompt; that geometry was kept. The basket is a plain bowl. `[FILL IN: screenshots of your Meshy asset pages / prompts and settings, if you have them, to attach as supporting material.]`
 4. `[FILL IN: what you directed by hand — pattern design, timing, writing, lighting, the decision to string in order, anything you rejected.]`
 5. Assets are loaded from `public/models/` when present, and otherwise from procedural stand-ins, so the game is playable before every model is replaced.
 
@@ -66,8 +66,8 @@ If the browser supports an `immersive-vr` WebXR session, an **Enter VR** button 
 
 **AI for key 3D assets — only write what is true:**
 
-- The hero marigold (`marigold.glb`) was generated in Meshy with **Meshy 6 Lite Image-to-3D** (free plan, untextured) from a Meshy text-to-image concept. It was decimated afterward to about 4,000 triangles and coloured in-game (orange-gold petals, green calyx). It is not a Meshy-textured download.
-- These models are still procedural stand-ins: jasmine, rose, leaf, basket, stall, scissors, thread-reel, and pot. `[FILL IN: update this list if you later generate any of them.]`
+- The hero marigold (`marigold.glb`), the stall (`stall.glb`), and the basket (`basket.glb`) were generated in Meshy with **Meshy 6 Lite Image-to-3D** (free plan, untextured) from Meshy text-to-image concepts. They were decimated afterward (about 4,000 / 8,000 / 3,000 triangles) and coloured in-game (orange-gold marigold, teak stall with a rust awning, tan basket). They are not Meshy-textured downloads. The stall keeps two extra buckets and a crate from the generation.
+- These models are still procedural stand-ins: jasmine, rose, leaf, scissors, thread-reel, and pot. `[FILL IN: update this list if you later generate any of them.]`
 - Code-assistance tools, if you used them, helped with implementation. That is not the same thing as AI creating a key 3D asset. The official rules ask for AI on a model, texture, rig, or animation. Be precise.
 
 Do not claim a minimum percentage of AI. Handmade work plus AI is allowed and encouraged.
@@ -79,7 +79,7 @@ List every tool that actually touched the work. Proof (screenshots of the Meshy 
 - **Game and web:** Vite, TypeScript, React, Three.js, React Three Fiber, @react-three/drei, @react-three/xr
 - **Audio:** Web Audio API, original procedural sounds (no licensed tracks)
 - **Hosting:** GitHub Pages at https://reet24-del.github.io/mala-z-axis/ (repo https://github.com/Reet24-del/mala-z-axis). `[FILL IN: add Vercel or another host only if you also publish there.]`
-- **3D / AI:** Meshy 6 Lite Image-to-3D (free plan, untextured) for the hero marigold, from a Meshy text-to-image concept; glTF-Transform for weld / simplify / prune / quantize; in-game material colour (not a Meshy texture). `[FILL IN: Blender, or other tools, only if you used them.]`
+- **3D / AI:** Meshy 6 Lite Image-to-3D (free plan, untextured) for the hero marigold, stall, and basket, from Meshy text-to-image concepts; glTF-Transform for weld / simplify / prune / quantize; in-game material colour (not a Meshy texture). `[FILL IN: Blender, or other tools, only if you used them.]`
 - **Other:** `[FILL IN: Cursor or other assistants, CapCut, PixVerse, Manus — only if you used them]`
 
 Free versions count. Paid use gives no judging advantage.

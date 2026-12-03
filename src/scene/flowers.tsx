@@ -162,26 +162,29 @@ export function applyAssetLook(
 ): void {
   const look = effectiveTint(tint, special)
   if (!look) return
-  const petal = new Color(look.color)
+  const base = new Color(look.color)
   const stem = look.stemColor ? new Color(look.stemColor) : null
-  const cutoff = look.stemBelow ?? 0
+  const awning = look.awningColor ? new Color(look.awningColor) : null
+  const stemCut = look.stemBelow ?? 0
+  const awningCut = look.awningAbove ?? 0
+  const parted = Boolean(stem || awning)
   root.traverse((obj) => {
     const mesh = obj as Mesh
     if (!mesh.isMesh) return
     mesh.castShadow = true
     mesh.receiveShadow = true
     const material = new MeshStandardMaterial({
-      // When vertex colours carry petal/stem, keep the material factor white so they do not multiply muddy.
-      color: stem ? '#ffffff' : petal,
+      // When vertex colours carry regions, keep the material factor white so they do not multiply muddy.
+      color: parted ? '#ffffff' : base,
       roughness: look.roughness ?? 0.55,
       metalness: look.metalness ?? 0.02,
       emissive: new Color(look.emissive ?? '#000000'),
       emissiveIntensity: look.emissiveIntensity ?? 0,
       side: DoubleSide,
-      vertexColors: Boolean(stem),
+      vertexColors: parted,
     })
     mesh.material = material
-    if (!stem) return
+    if (!parted) return
     const geom = mesh.geometry.clone()
     const pos = geom.getAttribute('position')
     if (!pos) return
@@ -189,7 +192,7 @@ export function applyAssetLook(
     const tmp = new Vector3()
     for (let i = 0; i < pos.count; i += 1) {
       tmp.fromBufferAttribute(pos, i)
-      const c = tmp.y < cutoff ? stem : petal
+      const c = awning && tmp.y >= awningCut ? awning : stem && tmp.y < stemCut ? stem : base
       colors[i * 3] = c.r
       colors[i * 3 + 1] = c.g
       colors[i * 3 + 2] = c.b

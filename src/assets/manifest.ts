@@ -123,10 +123,10 @@ export const ASSET_SPECS: AssetSpec[] = [
     title: 'Clay diya',
     usedAs: 'Lives display on the counter: one lamp per life, lit when held, dim when lost',
     targetTriangles: 2000,
-    // The Meshy mesh is a wide shallow bowl (~3× wider than it is tall). 0.08 m
-    // tall would be ~0.24 m wide and collide in a row of five. 0.045 m is a
-    // small stall lamp (~13 cm across).
-    targetHeightMeters: 0.045,
+    // The Meshy mesh is a wide shallow bowl (~3× wider than it is tall).
+    // 0.06 m tall is about 18 cm across, large enough to read as lives
+    // without overlapping a row of five on the counter lip.
+    targetHeightMeters: 0.06,
     pivot: 'Origin at the centre of the base, opening +Y',
     tint: { color: '#c46a3a', roughness: 0.72, metalness: 0.03, emissive: '#c45a20', emissiveIntensity: 0.16 },
   },

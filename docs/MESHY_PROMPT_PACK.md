@@ -36,7 +36,7 @@ Drop all files in `public/models/`.
 | `leaf.glb` | Prop leaf | 1,500 | 0.14 m | Origin at the stem, blade along +Y |
 | `basket.glb` | Prop | 3,000 | 0.22 m | Origin at the centre of the base |
 | `stall.glb` | Prop / set | 8,000 | 2.2 m | Origin at ground centre, counter along +X, front facing +Z |
-| `diya.glb` | Prop (lives) | 2,000 | 0.045 m | Origin at the centre of the base, opening +Y |
+| `diya.glb` | Prop (lives) | 2,000 | 0.06 m | Origin at the centre of the base, opening +Y |
 | `scissors.glb` | Prop | 2,000 | 0.18 m | Origin at the pivot screw, closed, along +X |
 | `thread-reel.glb` | Prop | 1,800 | 0.10 m | Origin at the centre of the reel |
 | `pot.glb` | Prop | 2,000 | 0.28 m | Origin at the centre of the base |

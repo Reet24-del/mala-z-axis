@@ -245,19 +245,19 @@ function DiyaFlame({ lit, reduced }: { lit: boolean; reduced: boolean }) {
     if (!lit) return
     if (reduced) {
       g.scale.setScalar(1)
-      g.position.y = 0.04
+      g.position.y = 0.055
       return
     }
     const t = state.clock.elapsedTime
     const s = 1 + Math.sin(t * 12 + g.id) * 0.14
     g.scale.setScalar(s)
-    g.position.y = 0.04 + Math.sin(t * 16 + g.id) * 0.002
+    g.position.y = 0.055 + Math.sin(t * 16 + g.id) * 0.002
   })
   if (!lit) return null
   return (
-    <group ref={ref} position={[0, 0.04, 0.008]}>
+    <group ref={ref} position={[0, 0.055, 0.01]}>
       <mesh>
-        <coneGeometry args={[0.01, 0.028, 6]} />
+        <coneGeometry args={[0.014, 0.038, 6]} />
         <meshStandardMaterial
           color="#ffd56a"
           emissive="#ff9a2a"
@@ -267,7 +267,7 @@ function DiyaFlame({ lit, reduced }: { lit: boolean; reduced: boolean }) {
         />
       </mesh>
       <mesh position={[0, 0.01, 0]}>
-        <sphereGeometry args={[0.007, 6, 6]} />
+        <sphereGeometry args={[0.01, 6, 6]} />
         <meshStandardMaterial
           color="#fff4c8"
           emissive="#ffd56a"
@@ -291,11 +291,11 @@ export function LivesDiyas({
   reduced: boolean
 }) {
   const slots = lifeSlotCount(lives)
-  const spacing = 0.14
+  const spacing = 0.2
   const present = catalog.present.diya
   return (
     <IgnoreRays>
-      <group position={[0, STALL_COUNTER_Y, 0.68]}>
+      <group position={[0, STALL_COUNTER_Y, 0.58]}>
         {Array.from({ length: slots }, (_, i) => {
           const lit = i < lives
           const x = (i - (slots - 1) / 2) * spacing
@@ -304,7 +304,7 @@ export function LivesDiyas({
               {present ? (
                 <FittedGltf
                   url={modelUrl('diya.glb')}
-                  targetHeight={0.045}
+                  targetHeight={0.06}
                   tint={lit ? DIYA_LIT : DIYA_DIM}
                   fallback={<PlaceholderDiya lit={lit} />}
                 />

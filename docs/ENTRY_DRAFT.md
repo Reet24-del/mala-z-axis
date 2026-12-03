@@ -20,7 +20,7 @@ This is an explorable, playable browser experience with optional WebXR. It is a 
 
 ## Cover image
 
-A cover still of the stall with a finished mala is captured from the live game, with the Stand-ins chip hidden for that frame. After the demo capture, the file is `/workspace/mala-cover.png` — upload that (or a crop you prefer) on the form.
+A 16:9 cover (1920×1080) of the live stall, with a finished mala and lit diyas and the Stand-ins chip hidden, is at `/workspace/mala-cover-v2.png`. A vertical poster still is at `/workspace/mala-cover.png`. Upload the 16:9 file, or a crop you prefer, on the form.
 
 ## Entrant
 
@@ -32,7 +32,10 @@ Solo / team: solo.
 
 `[REET WRITES THIS: public YouTube, Vimeo, or Bilibili URL after you upload a demo.]`
 
-A captioned gameplay capture from the live game will be at `/workspace/mala-demo.mp4` (and in this repo only if that file is under 20 MB). That capture has short on-screen captions only; it is not a human voiceover and does not include a music bed. If the form asks for a narrated video in your own voice, or a making-of of the Meshy assets, record or add that yourself.
+Two captures exist from the live game:
+
+- `/workspace/mala-demo.mp4` — captions only, no audio (also in this repo).
+- `/workspace/mala-demo-vo.mp4` — the same gameplay with a **synthetic** voiceover, also captioned (also in this repo if under 20 MB). The voice is **not a human recording**. It was generated with Microsoft Edge neural TTS via the `edge-tts` 7.4.2 library, voice `en-IN-NeerjaExpressiveNeural`. Declare this as a synthetic / AI voice on the form. There is no music bed. If the form prefers a video narrated in your own voice, record or add that yourself.
 
 Also record a Build in Public video separately; see `docs/BUILD_IN_PUBLIC.md`.
 
@@ -82,7 +85,7 @@ List every tool that actually touched the work. Proof (screenshots of the Meshy 
 - **Audio:** Web Audio API, original procedural sounds (no licensed tracks)
 - **Hosting:** GitHub Pages only, at https://reet24-del.github.io/mala-z-axis/ (repo https://github.com/Reet24-del/mala-z-axis). No other host at the time of this draft.
 - **3D / AI:** Meshy 6 Lite Image-to-3D (free plan, untextured) for the hero marigold, stall, basket, and diya, from Meshy text-to-image concepts; glTF-Transform for weld / simplify / prune / quantize; in-game material colour (not a Meshy texture). Blender was not used.
-- **Other:** Grok Bot and other AI coding assistants for the game code (the project is AI-assisted); Playwright for the captioned demo capture from the live site. `[REET WRITES THIS: final review of this tools list — add or remove anything that does not match what you actually used, including a video editor if you later cut or narrate the demo.]`
+- **Other:** Grok Bot and other AI coding assistants for the game code (the project is AI-assisted); Playwright for the captioned demo capture from the live site; Microsoft Edge neural TTS via `edge-tts` 7.4.2, voice `en-IN-NeerjaExpressiveNeural`, for a **synthetic** (not human) voiceover on the demo; ffmpeg for mixing, loudness normalisation, and burned-in captions. `[REET WRITES THIS: final review of this tools list — add or remove anything that does not match what you actually used, including a video editor if you later cut or narrate the demo.]`
 
 Free versions count. Paid use gives no judging advantage.
 

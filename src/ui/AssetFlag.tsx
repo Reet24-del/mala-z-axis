@@ -7,8 +7,11 @@ export function AssetFlag({ catalog, compact = false }: { catalog: AssetCatalog;
 
   const detail = (
     <p>
-      Stand-in meshes in use. Drop Meshy GLBs into <code>public/models/</code>
-      {catalog.missing.length ? `. Missing ${catalog.missing.length}: ${catalog.missing.join(', ')}` : '.'}
+      {catalog.missing.length === 1
+        ? 'One stand-in mesh is still in use. '
+        : `${catalog.missing.length} stand-in meshes are still in use. `}
+      Drop Meshy GLBs into <code>public/models/</code>
+      {catalog.missing.length ? `. Still missing: ${catalog.missing.join(', ')}` : '.'}
     </p>
   )
 

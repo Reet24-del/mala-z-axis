@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MODEL_DIR, modelUrl } from '../assets/manifest'
+import { ASSET_SPECS, effectiveTint, MODEL_DIR, modelUrl } from '../assets/manifest'
 
 describe('modelUrl', () => {
   it('places GLBs under the Vite base path and the models directory', () => {
@@ -11,5 +11,18 @@ describe('modelUrl', () => {
 
   it('strips a leading slash on the filename', () => {
     expect(modelUrl('/stall.glb').endsWith(`${MODEL_DIR}/stall.glb`)).toBe(true)
+  })
+})
+
+
+describe('shipped Meshy assets', () => {
+
+  it('applies in-game colour to the untextured marigold, including golden and wilted variants', () => {
+    const tint = ASSET_SPECS.find((spec) => spec.id === 'marigold')?.tint
+    expect(tint?.color).toBe('#ffb024')
+    expect(tint?.stemColor).toBe('#3a6b32')
+    expect(effectiveTint(tint, 'none')?.color).toBe('#ffb024')
+    expect(effectiveTint(tint, 'golden')?.color).toBe('#ffd24a')
+    expect(effectiveTint(tint, 'wilted')?.color).toBe('#6a4a28')
   })
 })

@@ -36,7 +36,7 @@ Also record a Build in Public video separately; see `docs/BUILD_IN_PUBLIC.md`.
 
 ## Link to experience
 
-`[FILL IN: your public https:// Vercel URL]`
+https://reet24-del.github.io/mala-z-axis/ — `[FILL IN: replace or add a Vercel URL if you also host there.]`
 
 ## Description of the work
 
@@ -56,7 +56,7 @@ If the browser supports an `immersive-vr` WebXR session, an **Enter VR** button 
 
 1. The game idea and rules were designed as a complete XR-track work: one verb, a culturally grounded stall, an endless arcade loop plus a daily challenge and a short story mode, stall barriers, Blessings, a Nazar meter, game over, instant replay, and a score chase.
 2. The playable build is a Vite + TypeScript + React Three Fiber / drei scene, with `@react-three/xr` for an optional `immersive-vr` session. Sound is generated in the browser with the Web Audio API (no copyrighted music or sample packs).
-3. `[FILL IN: your process for concept images and Meshy Image-to-3D, only if you did this. Name the model (meshy-7.1), remesh, and export to GLB. If you also cleaned pivots in Blender, say so.]`
+3. The hero marigold was generated in Reet’s own Meshy account on the **free plan**, with **Meshy 6 Lite Image-to-3D** from a Meshy **text-to-image** concept image. The download is the **untextured** (grey) Meshy 6 Lite GLB — the free plan does not allow textured or Meshy 6/7/7.1 downloads. The raw export was about 34.5 MB and ~1.9 million triangles, far too heavy for a phone. It was then decimated with glTF-Transform to about 4,000 triangles, pivoted so the origin sits at the calyx (bloom +Y, stem −Y), and given its orange-gold colour (green calyx) **in the game**, not as a Meshy texture. `[FILL IN: a screenshot of your Meshy asset page / prompt and settings, if you have one, to attach as supporting material.]`
 4. `[FILL IN: what you directed by hand — pattern design, timing, writing, lighting, the decision to string in order, anything you rejected.]`
 5. Assets are loaded from `public/models/` when present, and otherwise from procedural stand-ins, so the game is playable before every model is replaced.
 
@@ -66,8 +66,8 @@ If the browser supports an `immersive-vr` WebXR session, an **Enter VR** button 
 
 **AI for key 3D assets — only write what is true:**
 
-- `[FILL IN: list each Meshy GLB you actually generated, e.g. “The hero marigold was made in Meshy with Image-to-3D (meshy-7.1), remeshed to about 4,000 triangles, and exported as marigold.glb.”]`
-- `[FILL IN: if a model is still a procedural stand-in, say so honestly, or wait to submit until the hero assets are in.]`
+- The hero marigold (`marigold.glb`) was generated in Meshy with **Meshy 6 Lite Image-to-3D** (free plan, untextured) from a Meshy text-to-image concept. It was decimated afterward to about 4,000 triangles and coloured in-game (orange-gold petals, green calyx). It is not a Meshy-textured download.
+- These models are still procedural stand-ins: jasmine, rose, leaf, basket, stall, scissors, thread-reel, and pot. `[FILL IN: update this list if you later generate any of them.]`
 - Code-assistance tools, if you used them, helped with implementation. That is not the same thing as AI creating a key 3D asset. The official rules ask for AI on a model, texture, rig, or animation. Be precise.
 
 Do not claim a minimum percentage of AI. Handmade work plus AI is allowed and encouraged.
@@ -78,8 +78,8 @@ List every tool that actually touched the work. Proof (screenshots of the Meshy 
 
 - **Game and web:** Vite, TypeScript, React, Three.js, React Three Fiber, @react-three/drei, @react-three/xr
 - **Audio:** Web Audio API, original procedural sounds (no licensed tracks)
-- **Hosting:** `[FILL IN: Vercel, or whatever you use]`
-- **3D / AI:** `[FILL IN: Meshy (meshy-7.1 Image-to-3D, remesh) for … ; Blender for … ; none yet, if you are still on placeholders]`
+- **Hosting:** GitHub Pages at https://reet24-del.github.io/mala-z-axis/ (repo https://github.com/Reet24-del/mala-z-axis). `[FILL IN: add Vercel or another host only if you also publish there.]`
+- **3D / AI:** Meshy 6 Lite Image-to-3D (free plan, untextured) for the hero marigold, from a Meshy text-to-image concept; glTF-Transform for weld / simplify / prune / quantize; in-game material colour (not a Meshy texture). `[FILL IN: Blender, or other tools, only if you used them.]`
 - **Other:** `[FILL IN: Cursor or other assistants, CapCut, PixVerse, Manus — only if you used them]`
 
 Free versions count. Paid use gives no judging advantage.

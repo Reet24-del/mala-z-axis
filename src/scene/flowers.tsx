@@ -1,15 +1,17 @@
-import { useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
+import { Suspense, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useGLTF } from '@react-three/drei'
 import {
   Box3,
+  BufferAttribute,
   Color,
   DoubleSide,
   InstancedMesh,
   MeshStandardMaterial,
   Object3D,
   Vector3,
+  type Mesh,
 } from 'three'
-import { modelUrl, type AssetCatalog, type AssetSpec } from '../assets/manifest'
+import { effectiveTint, modelUrl, specForFlower, type AssetCatalog, type AssetSpec, type AssetTint } from '../assets/manifest'
 import type { FlowerId } from '../game/types'
 
 const scratch = new Object3D()
@@ -152,18 +154,68 @@ export function PlaceholderFlower({ id, scale = 1 }: { id: FlowerId; scale?: num
   }
 }
 
-export function FittedGltf({
+
+export function applyAssetLook(
+  root: Object3D,
+  tint: AssetTint | undefined,
+  special: 'none' | 'golden' | 'wilted' = 'none',
+): void {
+  const look = effectiveTint(tint, special)
+  if (!look) return
+  const petal = new Color(look.color)
+  const stem = look.stemColor ? new Color(look.stemColor) : null
+  const cutoff = look.stemBelow ?? 0
+  root.traverse((obj) => {
+    const mesh = obj as Mesh
+    if (!mesh.isMesh) return
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    const material = new MeshStandardMaterial({
+      // When vertex colours carry petal/stem, keep the material factor white so they do not multiply muddy.
+      color: stem ? '#ffffff' : petal,
+      roughness: look.roughness ?? 0.55,
+      metalness: look.metalness ?? 0.02,
+      emissive: new Color(look.emissive ?? '#000000'),
+      emissiveIntensity: look.emissiveIntensity ?? 0,
+      side: DoubleSide,
+      vertexColors: Boolean(stem),
+    })
+    mesh.material = material
+    if (!stem) return
+    const geom = mesh.geometry.clone()
+    const pos = geom.getAttribute('position')
+    if (!pos) return
+    const colors = new Float32Array(pos.count * 3)
+    const tmp = new Vector3()
+    for (let i = 0; i < pos.count; i += 1) {
+      tmp.fromBufferAttribute(pos, i)
+      const c = tmp.y < cutoff ? stem : petal
+      colors[i * 3] = c.r
+      colors[i * 3 + 1] = c.g
+      colors[i * 3 + 2] = c.b
+    }
+    geom.setAttribute('color', new BufferAttribute(colors, 3))
+    mesh.geometry = geom
+  })
+}
+
+function FittedGltfInner({
   url,
   targetHeight,
   flower = false,
+  tint,
+  special = 'none',
 }: {
   url: string
   targetHeight: number
   flower?: boolean
+  tint?: AssetTint
+  special?: 'none' | 'golden' | 'wilted'
 }) {
   const { scene } = useGLTF(url)
   const fitted = useMemo(() => {
     const clone = scene.clone(true)
+    applyAssetLook(clone, tint, special)
     clone.updateMatrixWorld(true)
     box.setFromObject(clone)
     box.getSize(size)
@@ -173,12 +225,33 @@ export function FittedGltf({
     const cz = (box.min.z + box.max.z) / 2
     const y = flower ? 0 : -box.min.y * s
     return { clone, scale: s, position: [-cx * s, y, -cz * s] as [number, number, number] }
-  }, [scene, targetHeight, flower])
+  }, [scene, targetHeight, flower, tint, special])
 
   return (
     <group scale={fitted.scale} position={fitted.position}>
       <primitive object={fitted.clone} />
     </group>
+  )
+}
+
+export function FittedGltf(props: {
+  url: string
+  targetHeight: number
+  flower?: boolean
+  tint?: AssetTint
+  special?: 'none' | 'golden' | 'wilted'
+  fallback?: ReactNode
+}) {
+  return (
+    <Suspense fallback={props.fallback ?? null}>
+      <FittedGltfInner
+        url={props.url}
+        targetHeight={props.targetHeight}
+        flower={props.flower}
+        tint={props.tint}
+        special={props.special}
+      />
+    </Suspense>
   )
 }
 
@@ -197,6 +270,8 @@ export function CatalogModel({
       url={modelUrl(spec.file)}
       targetHeight={spec.targetHeightMeters}
       flower={['marigold', 'jasmine', 'rose', 'leaf'].includes(spec.id)}
+      tint={spec.tint}
+      fallback={fallback}
     />
   )
 }
@@ -217,7 +292,14 @@ export function FlowerVisual({
   const golden = special === 'golden'
   const height = id === 'jasmine' ? 0.08 : id === 'leaf' ? 0.14 : id === 'rose' ? 0.11 : 0.12
   const inner = present ? (
-    <FittedGltf url={modelUrl(`${id}.glb`)} targetHeight={height} flower />
+    <FittedGltf
+      url={modelUrl(`${id}.glb`)}
+      targetHeight={height}
+      flower
+      tint={specForFlower(id).tint}
+      special={special}
+      fallback={<PlaceholderFlower id={id} scale={1} />}
+    />
   ) : (
     <PlaceholderFlower id={id} scale={1} />
   )

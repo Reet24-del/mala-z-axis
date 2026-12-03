@@ -2,6 +2,18 @@ import type { FlowerId } from '../game/types'
 
 export type AssetRole = 'hero' | 'prop'
 
+/** In-game colour applied to an untextured (or weakly textured) Meshy mesh. */
+export interface AssetTint {
+  color: string
+  roughness?: number
+  metalness?: number
+  emissive?: string
+  emissiveIntensity?: number
+  /** Optional calyx / stem colour for flowers, used below stemBelow in model space. */
+  stemColor?: string
+  stemBelow?: number
+}
+
 export interface AssetSpec {
   id: string
   file: string
@@ -17,6 +29,8 @@ export interface AssetSpec {
    * or at the flower calyx so it hangs on the thread.
    */
   pivot: string
+  /** Colour set in-game. Geometry may be Meshy-generated and untextured. */
+  tint?: AssetTint
 }
 
 export const ASSET_SPECS: AssetSpec[] = [
@@ -29,6 +43,15 @@ export const ASSET_SPECS: AssetSpec[] = [
     targetTriangles: 4000,
     targetHeightMeters: 0.12,
     pivot: 'Origin at the calyx / stem top, flower facing +Y, stem toward -Y',
+    tint: {
+      color: '#ffb024',
+      roughness: 0.52,
+      metalness: 0.02,
+      emissive: '#d45810',
+      emissiveIntensity: 0.14,
+      stemColor: '#3a6b32',
+      stemBelow: 0,
+    },
   },
   {
     id: 'jasmine',
@@ -69,6 +92,7 @@ export const ASSET_SPECS: AssetSpec[] = [
     targetTriangles: 3000,
     targetHeightMeters: 0.22,
     pivot: 'Origin at the centre of the base, sitting on +Y up',
+    tint: { color: '#c9a06a', roughness: 0.72, metalness: 0.02 },
   },
   {
     id: 'stall',
@@ -79,6 +103,7 @@ export const ASSET_SPECS: AssetSpec[] = [
     targetTriangles: 8000,
     targetHeightMeters: 2.2,
     pivot: 'Origin at ground centre, counter along +X, facing +Z',
+    tint: { color: '#6b3d22', roughness: 0.78, metalness: 0.04 },
   },
   {
     id: 'scissors',
@@ -120,6 +145,33 @@ export function modelUrl(file: string): string {
   const prefix = base.endsWith('/') ? base : `${base}/`
   const name = file.replace(/^\/+/, '')
   return `${prefix}${MODEL_DIR}/${name}`
+}
+
+export function effectiveTint(
+  tint: AssetTint | undefined,
+  special: 'none' | 'golden' | 'wilted' = 'none',
+): AssetTint | undefined {
+  if (special === 'golden') {
+    return {
+      color: '#ffd24a',
+      roughness: 0.38,
+      metalness: 0.08,
+      emissive: '#ffb024',
+      emissiveIntensity: 0.5,
+    }
+  }
+  if (special === 'wilted') {
+    return {
+      color: '#6a4a28',
+      roughness: 0.85,
+      metalness: 0.02,
+      emissive: '#000000',
+      emissiveIntensity: 0,
+      stemColor: tint?.stemColor ? '#3a3220' : undefined,
+      stemBelow: tint?.stemBelow,
+    }
+  }
+  return tint ? { ...tint } : undefined
 }
 
 export function specForFlower(id: FlowerId): AssetSpec {

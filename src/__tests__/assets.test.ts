@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ASSET_SPECS, effectiveTint, MODEL_DIR, modelUrl } from '../assets/manifest'
+import { lifeSlotCount, MAX_LIVES, STARTING_LIVES } from '../game/types'
 
 describe('modelUrl', () => {
   it('places GLBs under the Vite base path and the models directory', () => {
@@ -32,5 +33,23 @@ describe('shipped Meshy assets', () => {
     expect(stall?.color).toBe('#6b3d22')
     expect(stall?.awningColor).toBe('#b63b2e')
     expect(basket?.color).toBe('#c9a06a')
+  })
+
+  it('colours the diya tan-terracotta in-game, and lists diya.glb in the pack', () => {
+    const diya = ASSET_SPECS.find((spec) => spec.id === 'diya')
+    expect(diya?.file).toBe('diya.glb')
+    expect(diya?.targetTriangles).toBe(2000)
+    expect(diya?.tint?.color).toBe('#c46a3a')
+  })
+})
+
+
+
+describe('lifeSlotCount', () => {
+  it('shows at least the starting lives and grows up to MAX_LIVES', () => {
+    expect(lifeSlotCount(0)).toBe(STARTING_LIVES)
+    expect(lifeSlotCount(STARTING_LIVES)).toBe(STARTING_LIVES)
+    expect(lifeSlotCount(STARTING_LIVES + 1)).toBe(STARTING_LIVES + 1)
+    expect(lifeSlotCount(MAX_LIVES + 3)).toBe(MAX_LIVES)
   })
 })

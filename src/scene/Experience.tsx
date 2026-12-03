@@ -8,7 +8,7 @@ import { FLOWER_COLORS, GOLDEN_COLOR, WILTED_COLOR } from '../game/types'
 import { prefersReducedMotion } from '../ui/motion'
 import { basketXs, cameraFraming } from './framing'
 import { FlowerVisual } from './flowers'
-import { BasketSet, PotSet, ReelSet, ScissorsSet, StallSet } from './setDressing'
+import { BasketSet, LivesDiyas, PotSet, ReelSet, ScissorsSet, StallSet } from './setDressing'
 
 const BASKET_ORDER: FlowerId[] = ['marigold', 'jasmine', 'rose', 'leaf']
 // Meshy stall is fitted to 2.2 m height; its counter lands here. Game baskets sit on it.
@@ -607,6 +607,8 @@ export function Experience({
           onPick={onPick}
         />
       ))}
+
+      <LivesDiyas lives={state.lives} catalog={catalog} reduced={reduced} />
 
       <Slate state={state} />
 

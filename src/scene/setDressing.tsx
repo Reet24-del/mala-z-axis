@@ -1,7 +1,9 @@
-import { useMemo } from 'react'
-import { Color, MeshStandardMaterial } from 'three'
-import { ASSET_SPECS, type AssetCatalog } from '../assets/manifest'
-import { CatalogModel } from './flowers'
+import { useMemo, useRef, type ReactNode } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { Color, MeshStandardMaterial, type Object3D } from 'three'
+import { ASSET_SPECS, modelUrl, type AssetCatalog, type AssetTint } from '../assets/manifest'
+import { lifeSlotCount } from '../game/types'
+import { CatalogModel, FittedGltf } from './flowers'
 
 function wood(color: string, roughness = 0.72) {
   return new MeshStandardMaterial({ color, roughness, metalness: 0.04 })
@@ -173,4 +175,147 @@ export function ReelSet({ catalog }: { catalog: AssetCatalog }) {
 
 export function PotSet({ catalog }: { catalog: AssetCatalog }) {
   return <CatalogModel spec={spec('pot')} catalog={catalog} fallback={<PlaceholderPot />} />
+}
+
+const STALL_COUNTER_Y = 0.76
+
+const DIYA_LIT: AssetTint = {
+  color: '#c46a3a',
+  roughness: 0.72,
+  metalness: 0.03,
+  emissive: '#c45a20',
+  emissiveIntensity: 0.18,
+}
+
+const DIYA_DIM: AssetTint = {
+  color: '#5a3a2c',
+  roughness: 0.86,
+  metalness: 0.02,
+  emissive: '#000000',
+  emissiveIntensity: 0,
+}
+
+function emptyRaycast() {}
+
+/** Lives sit in front of the baskets; swallow their rays so basket clicks still work. */
+function IgnoreRays({ children }: { children: ReactNode }) {
+  const ref = useRef<Object3D>(null)
+  useFrame(() => {
+    const g = ref.current
+    if (!g) return
+    g.traverse((obj) => {
+      if (obj.raycast !== emptyRaycast) {
+        obj.raycast = emptyRaycast
+      }
+    })
+  })
+  return <group ref={ref}>{children}</group>
+}
+
+export function PlaceholderDiya({ lit }: { lit: boolean }) {
+  const clay = useMemo(
+    () =>
+      new MeshStandardMaterial({
+        color: lit ? '#c46a3a' : '#5a3a2c',
+        roughness: lit ? 0.72 : 0.86,
+        metalness: 0.03,
+        emissive: lit ? '#c45a20' : '#000000',
+        emissiveIntensity: lit ? 0.18 : 0,
+      }),
+    [lit],
+  )
+  return (
+    <group>
+      <mesh position={[0, 0.012, 0]} material={clay} castShadow receiveShadow>
+        <cylinderGeometry args={[0.055, 0.04, 0.024, 16]} />
+      </mesh>
+      <mesh position={[0, 0.024, 0]} rotation={[Math.PI / 2, 0, 0]} material={clay} castShadow>
+        <torusGeometry args={[0.05, 0.008, 8, 16]} />
+      </mesh>
+    </group>
+  )
+}
+
+function DiyaFlame({ lit, reduced }: { lit: boolean; reduced: boolean }) {
+  const ref = useRef<Object3D>(null)
+  useFrame((state) => {
+    const g = ref.current
+    if (!g) return
+    g.visible = lit
+    if (!lit) return
+    if (reduced) {
+      g.scale.setScalar(1)
+      g.position.y = 0.04
+      return
+    }
+    const t = state.clock.elapsedTime
+    const s = 1 + Math.sin(t * 12 + g.id) * 0.14
+    g.scale.setScalar(s)
+    g.position.y = 0.04 + Math.sin(t * 16 + g.id) * 0.002
+  })
+  if (!lit) return null
+  return (
+    <group ref={ref} position={[0, 0.04, 0.008]}>
+      <mesh>
+        <coneGeometry args={[0.01, 0.028, 6]} />
+        <meshStandardMaterial
+          color="#ffd56a"
+          emissive="#ff9a2a"
+          emissiveIntensity={1.35}
+          toneMapped={false}
+          roughness={0.35}
+        />
+      </mesh>
+      <mesh position={[0, 0.01, 0]}>
+        <sphereGeometry args={[0.007, 6, 6]} />
+        <meshStandardMaterial
+          color="#fff4c8"
+          emissive="#ffd56a"
+          emissiveIntensity={1.1}
+          toneMapped={false}
+          roughness={0.4}
+        />
+      </mesh>
+      {reduced ? null : <pointLight color="#ffb040" intensity={0.4} distance={0.55} />}
+    </group>
+  )
+}
+
+export function LivesDiyas({
+  lives,
+  catalog,
+  reduced,
+}: {
+  lives: number
+  catalog: AssetCatalog
+  reduced: boolean
+}) {
+  const slots = lifeSlotCount(lives)
+  const spacing = 0.14
+  const present = catalog.present.diya
+  return (
+    <IgnoreRays>
+      <group position={[0, STALL_COUNTER_Y, 0.68]}>
+        {Array.from({ length: slots }, (_, i) => {
+          const lit = i < lives
+          const x = (i - (slots - 1) / 2) * spacing
+          return (
+            <group key={i} position={[x, 0, 0]}>
+              {present ? (
+                <FittedGltf
+                  url={modelUrl('diya.glb')}
+                  targetHeight={0.045}
+                  tint={lit ? DIYA_LIT : DIYA_DIM}
+                  fallback={<PlaceholderDiya lit={lit} />}
+                />
+              ) : (
+                <PlaceholderDiya lit={lit} />
+              )}
+              <DiyaFlame lit={lit} reduced={reduced} />
+            </group>
+          )
+        })}
+      </group>
+    </IgnoreRays>
+  )
 }

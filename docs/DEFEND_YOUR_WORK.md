@@ -4,7 +4,7 @@ Judges score Creativity (40%), Craft (30%), and AI Innovation (30%). Social view
 
 ## What the game is, in one breath
 
-*Mala* is a 3D game in the browser. You stand at a flower stall and **string** a garland. The 3D objects are the game, not a backdrop. I made `[FILL IN: the Meshy assets / the rules / the feel]`. The main mode is endless — orders keep coming until lives run out — with a daily challenge and a short Wedding Morning story mode. A first-run tutorial teaches the order, the right basket, timing, and snipping. The first three malas stay easy. After that, stall hazards (bees, wind, a knot, an impatient customer), a Blessing picker every third mala, and a Nazar (evil-eye) meter give the stall a culturally rooted risk and reward layer — no real money, no gambling. A typical careful run is a minute or two; a careless one can end inside the first minute. Game over, a hint on what to do better, and instant replay.
+*Mala* is a 3D game in the browser. You stand at a flower stall and **string** a garland. The 3D objects are the game, not a backdrop. I made `[REET WRITES THIS: the Meshy assets / the rules / the feel — one short sentence in your own words]`. The main mode is endless — orders keep coming until lives run out — with a daily challenge and a short Wedding Morning story mode. A first-run tutorial teaches the order, the right basket, timing, and snipping. The first three malas stay easy. After that, stall hazards (bees, wind, a knot, an impatient customer), a Blessing picker every third mala, and a Nazar (evil-eye) meter give the stall a culturally rooted risk and reward layer — no real money, no gambling. A typical careful run is a minute or two; a careless one can end inside the first minute. Game over, a hint on what to do better, and instant replay.
 
 ## React Three Fiber and the scene graph
 
@@ -52,7 +52,8 @@ The patience bar is the customer. It is not just decoration; it is the lose cond
 
 Say only what is true.
 
-- **AI / Meshy:** The hero marigold, the stall, and the basket were generated in my Meshy account with Meshy 6 Lite Image-to-3D (free plan, untextured) from Meshy text-to-image concepts. The raw files were too heavy for a phone; they were decimated (about 4,000 / 8,000 / 3,000 triangles) and coloured in the game (the downloads had no texture). Jasmine, rose, leaf, scissors, the reel, and the pot are still procedural stand-ins. `[FILL IN: attach screenshots of the Meshy pages if you have them.]`
+- **AI / Meshy:** The hero marigold, the stall, the basket, and the diya were generated in Reet’s Meshy account with Meshy 6 Lite Image-to-3D (free plan, untextured) from Meshy text-to-image concepts. The raw files were too heavy for a phone; they were decimated (about 4,000 / 8,000 / 3,000 / 2,000 triangles) and coloured in the game (the downloads had no texture). The diya is the lives display on the counter (lit flame or dim). Jasmine, rose, leaf, scissors, the reel, and the pot are still procedural stand-ins. `[REET WRITES THIS: attach screenshots of the Meshy pages if you have them.]`
+- **Code:** The game code was written with AI coding assistants (Grok Bot and similar tools). That is implementation help. It is not, on its own, the “AI on a key 3D asset” the rules ask for — Meshy on the four GLBs is that part.
 - **Not enough, on its own:** “ChatGPT wrote some Three.js.” The rules want AI on a key **3D asset** (model, texture, rig, or animation).
 - **Human decisions:** the stall as a living neighbourhood workshop, stringing in order, the first-run tutorial, the endless difficulty curve (easy first malas, a wall around mala 6 for casual play), special blooms, decoys, shuffling baskets, the daily seed, the scoring, the writing, the lighting, which generations you threw away.
 

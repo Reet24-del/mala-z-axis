@@ -11,7 +11,7 @@ import {
 } from '../game/logic'
 import { CHARM_INFO, HINT_COPY, type CharmId, type HintId } from '../game/festival'
 import { tutorialInfo } from '../game/tutorial'
-import { FLOWER_LABELS, MAX_LIVES, MODE_LABELS, STARTING_LIVES, type TutorialStep } from '../game/types'
+import { FLOWER_LABELS, MODE_LABELS, lifeSlotCount, type TutorialStep } from '../game/types'
 
 export interface BestScores {
   endless: number
@@ -162,7 +162,7 @@ export function HUD({
       : needed
         ? `Next: ${state.round.pattern[state.filled.findIndex((slot) => slot === null)]?.special === 'golden' ? 'Golden ' : ''}${FLOWER_LABELS[needed]}`
         : 'Mala complete'
-  const lifeSlots = Math.min(MAX_LIVES, Math.max(STARTING_LIVES, state.lives))
+  const lifeSlots = lifeSlotCount(state.lives)
   const flame = state.combo >= 3
   const goal = hudGoal(state)
 

@@ -89,6 +89,11 @@ export interface GameState {
 export const STORY_ROUND_COUNT = 7
 export const STARTING_LIVES = 3
 export const MAX_LIVES = 5
+
+/** Visible life slots: at least the starting three, up to MAX_LIVES if Extra Diya is held. */
+export function lifeSlotCount(lives: number): number {
+  return Math.min(MAX_LIVES, Math.max(STARTING_LIVES, lives))
+}
 export const BASE_PLACE_SCORE = 100
 export const MAX_COMBO_MULT = 6
 export const COMBO_STEP = 0.25
